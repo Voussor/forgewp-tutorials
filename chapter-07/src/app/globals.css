@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+/* The starter welcome page is dark by default; `light:` styles apply once the
+   "d" hotkey adds .light to <html> (src/components/theme-hotkey.tsx). */
+@custom-variant light (&:where(.light, .light *));
+
+@theme {
+  /* Font Family Mappings */
+  --font-sans: var(
+    --wp--preset--font-family--sans,
+    'Segoe UI',
+    system-ui,
+    sans-serif
+  );
+  --font-serif: var(--wp--preset--font-family--serif, Georgia, serif);
+  --font-heading: 'Space Grotesk', var(--font-sans);
+
+  /* Color Palette Mappings */
+  --color-brand: var(--wp--preset--color--brand, oklch(0.61 0.22 42.5));
+  --color-brand-foreground: #ffffff;
+  --color-secondary: var(--wp--preset--color--secondary, #4f46e5);
+  --color-accent: var(--wp--preset--color--accent, #f59e0b);
+  --color-bg-light: var(--wp--preset--color--background, #fafafa);
+  --color-text-slate: var(--wp--preset--color--foreground, #0f172a);
+
+  /* ForgeWP's own brand orange (logo dot), used by the starter welcome page.
+     Separate from --color-brand/--color-primary, which belong to your theme. */
+  --color-forgewp: #f97316;
+
+  /* Shadcn Core Theme Compatibility (Tailwind v4) */
+  --color-background: var(--wp--preset--color--background, #fafafa);
+  --color-foreground: var(--wp--preset--color--foreground, #0f172a);
+  --color-primary: oklch(0.61 0.22 42.5);
+  --color-primary-foreground: #ffffff;
+  --color-card: var(--wp--preset--color--background, #fafafa);
+  --color-card-foreground: var(--wp--preset--color--foreground, #0f172a);
+  --color-border: #e4e4e7;
+  --color-input: #e4e4e7;
+  --color-ring: oklch(0.61 0.22 42.5);
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #71717a;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    @apply antialiased;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg-light font-sans text-text-slate;
+  }
+  body:not(.editor-styles-wrapper):not(#tinymce):not(.mce-content-body) {
+    min-height: 100vh;
+  }
+}
+
+/* Prevent Gutenberg editor iframe height feedback loop caused by min-h-screen on body */
+.editor-styles-wrapper {
+  min-height: auto !important;
+}
+
+body.admin-bar header.fixed.top-0 {
+  top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+  body.admin-bar header.fixed.top-0 {
+    top: 46px;
+  }
+}
+
+/* ── Starter home: contour wave (src/app/page.tsx) ───────────────────────────
+   Fades in from the top and from the text side, so it never touches the top edge.
+   Each line sways slightly out of phase with its neighbours (a slow fabric ripple)
+   while its dashes drift along the line. Pure CSS; disabled for reduced motion. */
+.forgewp-wave {
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 22%),
+    linear-gradient(to right, transparent 0%, #000 40%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.forgewp-wave path:not([data-solid]) {
+  stroke: #e7e5e4;
+}
+
+.light .forgewp-wave path:not([data-solid]) {
+  stroke: #18181b;
+}
+
+.forgewp-wave path {
+  animation:
+    forgewp-wave-sway 9s ease-in-out calc(var(--wave-i) * -0.6s) infinite,
+    forgewp-wave-flow var(--wave-flow) linear infinite;
+  will-change: transform;
+}
+
+.forgewp-wave path[data-solid] {
+  animation: forgewp-wave-sway 9s ease-in-out calc(var(--wave-i) * -0.6s)
+    infinite;
+}
+
+@keyframes forgewp-wave-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 6px, 0);
+  }
+}
+
+@keyframes forgewp-wave-flow {
+  to {
+    stroke-dashoffset: calc(var(--wave-period) * -1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forgewp-wave path {
+    animation: none;
+  }
+}
