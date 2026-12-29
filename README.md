@@ -37,3 +37,7 @@ Every chapter folder has a `README.md` with each command and each piece of code 
 
 - [ForgeWP documentation](https://forgewp.dev/docs)
 - [ForgeWP on GitHub](https://github.com/El-dorado01/ForgeWP)
+
+## License
+
+[MIT](LICENSE). You are free to use this code in your own projects.
