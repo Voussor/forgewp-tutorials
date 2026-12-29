@@ -16,6 +16,7 @@ Every chapter folder has a `README.md` with each command and each piece of code 
 | [6. Tailwind CSS and your colours](chapter-06) | Read class names, change your brand colour | [src](chapter-06/src), [wp.config.ts](chapter-06/wp.config.ts) |
 | [7. Show your WordPress posts](chapter-07) | New homepage, post cards, single post and archive pages | [src](chapter-07/src), [wp.config.ts](chapter-07/wp.config.ts) |
 | [8. Custom fields and site settings](chapter-08) | Reading time, a footer, settings in the dashboard | [src](chapter-08/src), [cms](chapter-08/cms), [wp.config.ts](chapter-08/wp.config.ts) |
+| [9. Menus and links](chapter-09) | A header and footer menu you can change from the dashboard | [src](chapter-09/src), [wp.config.ts](chapter-09/wp.config.ts) |
 
 ## What you need
 
