@@ -18,6 +18,7 @@ Every chapter folder has a `README.md` with each command and each piece of code 
 | [8. Custom fields and site settings](chapter-08) | Reading time, a footer, settings in the dashboard | [src](chapter-08/src), [cms](chapter-08/cms), [wp.config.ts](chapter-08/wp.config.ts) |
 | [9. Menus and links](chapter-09) | A header and footer menu you can change from the dashboard | [src](chapter-09/src), [wp.config.ts](chapter-09/wp.config.ts) |
 | [10. Images, icons and logos](chapter-10) | A logo, a photo, icons, social links and your own tab icon | [src](chapter-10/src), [public](chapter-10/public), [cms](chapter-10/cms), [wp.config.ts](chapter-10/wp.config.ts) |
+| [11. Ready-made components](chapter-11) | shadcn components, children and slots, a new design and a phone menu | [start](chapter-11/start), [src](chapter-11/src), [wp.config.ts](chapter-11/wp.config.ts) |
 
 ## What you need
 
@@ -30,7 +31,7 @@ Every chapter folder has a `README.md` with each command and each piece of code 
 
 - The chapters build on each other, and each folder holds only the files that chapter changed. This isn't a full project, so there is nothing to install here. Start with [Chapter 1](chapter-01).
 - If something doesn't work, compare your file with the one in the chapter folder, or copy it over yours.
-- To jump ahead, create a project as in Chapter 1, then copy in the files from Chapter 5, then 6, and so on, up to the chapter before the one you want. From Chapter 7 on, also run `pnpm add -D @tailwindcss/typography`.
+- To jump ahead, create a project as in Chapter 1, then copy in the files from Chapter 5, then 6, and so on, up to the chapter before the one you want. From Chapter 7 on, also run `pnpm add -D @tailwindcss/typography`. For Chapter 11, copy in the files from `start`, then the finished files, and run `pnpm add cn radix-ui`.
 - Replacing a file also removes your own changes in it, such as your theme's name in `wp.config.ts`.
 
 **Quotes and line breaks may look different from yours.** The videos use an editor that formats files on save, so `"text"` becomes `'text'` and long lines are split. Both work the same.
