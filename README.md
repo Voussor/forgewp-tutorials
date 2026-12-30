@@ -20,6 +20,7 @@ Every chapter folder has a `README.md` with each command and each piece of code 
 | [10. Images, icons and logos](chapter-10) | A logo, a photo, icons, social links and your own tab icon | [src](chapter-10/src), [public](chapter-10/public), [cms](chapter-10/cms), [wp.config.ts](chapter-10/wp.config.ts) |
 | [11. Ready-made components](chapter-11) | shadcn components, children and slots, a new design and a phone menu | [start](chapter-11/start), [src](chapter-11/src), [wp.config.ts](chapter-11/wp.config.ts) |
 | [12. Edit your pages in WordPress](chapter-12) | Editable homepage text, an About page and page templates | [src](chapter-12/src), [cms](chapter-12/cms), [wp.config.ts](chapter-12/wp.config.ts) |
+| [13. Design every type of page](chapter-13) | A 404 page, links to older posts, and project pages | [src](chapter-13/src), [cms](chapter-13/cms), [wp.config.ts](chapter-13/wp.config.ts) |
 
 ## What you need
 
