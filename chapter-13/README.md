@@ -308,5 +308,71 @@ Click **Publish**, then **View Project**. The sample projects from your computer
 - **Blog:** open **Settings**, then **Reading**. Set **Posts page** to **Blog** and save. WordPress can't tell from a page's name that it should list your posts, so you choose it here.
 - **Older posts:** on the same screen, set the number of posts to 1, save, and open your blog. Click **Older posts**, then set the number back to 10.
 - **Menu:** open **Appearance**, then **Menus**. Add the **Blog** page, then a **Custom Link** with the URL `/projects/` and the text `Projects`. If your site is in a subfolder, use the full address.
-- **One project type:** `/project_type/websites/` has no special file, so WordPress uses `archive.tsx`.
+- **One project type:** `/project_type/websites/` has no special file, so WordPress uses `archive.tsx`. To give it its own design, see step 10.
 - **Wrong address:** open any address that doesn't exist to see your 404 page.
+
+## 10. Extra: design the page of one project type
+
+This step isn't in the video. Do it if you want `/project_type/websites/` to look like your list of projects.
+
+In `src/app/cpts/archive-project.tsx`, add `export` in front of `ProjectRow`, so another file can use it:
+
+```tsx
+export function ProjectRow() {
+```
+
+Make a new file, `src/app/taxonomy-project_type.tsx`. It goes directly in `src/app`, because ForgeWP doesn't use it in `cpts`:
+
+```tsx
+import { WpPagination, WpQueryLoop, useWpArchiveTitle } from '@forgewp/react';
+import { buttonVariants } from '@/components/ui/button';
+import { ProjectRow } from './cpts/archive-project';
+
+export default function ProjectTypePage() {
+  const heading = useWpArchiveTitle('Project Type: Websites');
+
+  return (
+    <div className='min-h-screen px-5 py-20 sm:px-10 sm:pt-32'>
+      <h1 className='text-center font-heading text-[clamp(3rem,8vw,8rem)] leading-[0.95] font-semibold tracking-[-0.04em] text-balance'>
+        {heading}
+      </h1>
+      <div className='mt-20 grid gap-20'>
+        <WpQueryLoop postType='project'>
+          <ProjectRow />
+        </WpQueryLoop>
+      </div>
+      <WpPagination
+        className='mt-20 flex justify-center gap-3'
+        linkClassName={buttonVariants({ variant: 'outline' })}
+      />
+    </div>
+  );
+}
+```
+
+In `src/app/routes.tsx`, below the import of `ProjectList`, add:
+
+```tsx
+import ProjectTypePage from './taxonomy-project_type';
+```
+
+Above the comment `Fallback route`, add:
+
+```tsx
+{/* Project type preview */}
+<Route
+  path='/project_type/:slug'
+  component={withLayout(ProjectTypePage)}
+/>
+```
+
+Open `localhost:5173/project_type/websites`. The preview shows all your sample projects and always the same heading. After you export and upload the theme, WordPress shows only the projects of that type, with the right heading.
+
+| File in `src/app` | WordPress uses it for |
+|---|---|
+| `taxonomy-project_type-websites.tsx` | Only Websites |
+| `taxonomy-project_type.tsx` | Every project type |
+| `taxonomy.tsx` | Project types and technologies |
+| `archive.tsx` | Everything without its own file, and post categories and tags |
+
+Specific first, then general. One general file is usually enough.
