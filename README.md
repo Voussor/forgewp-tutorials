@@ -21,6 +21,7 @@ Every chapter folder has a `README.md` with each command and each piece of code 
 | [11. Ready-made components](chapter-11) | shadcn components, children and slots, a new design and a phone menu | [start](chapter-11/start), [src](chapter-11/src), [wp.config.ts](chapter-11/wp.config.ts) |
 | [12. Edit your pages in WordPress](chapter-12) | Editable homepage text, an About page and page templates | [src](chapter-12/src), [cms](chapter-12/cms), [wp.config.ts](chapter-12/wp.config.ts) |
 | [13. Design every type of page](chapter-13) | A 404 page, links to older posts, and project pages | [src](chapter-13/src), [cms](chapter-13/cms), [wp.config.ts](chapter-13/wp.config.ts) |
+| [14. Build your first block](chapter-14) | A callout block with text you type in place and an icon you choose | [src](chapter-14/src), [wp.config.ts](chapter-14/wp.config.ts) |
 
 ## What you need
 
