@@ -23,6 +23,7 @@ Every chapter folder has a `README.md` with each command and each piece of code 
 | [13. Design every type of page](chapter-13) | A 404 page, links to older posts, and project pages | [src](chapter-13/src), [cms](chapter-13/cms), [wp.config.ts](chapter-13/wp.config.ts) |
 | [14. Build your first block](chapter-14) | A callout block with text you type in place and an icon you choose | [src](chapter-14/src), [wp.config.ts](chapter-14/wp.config.ts) |
 | [15. Turn your components into blocks](chapter-15) | Blocks made from components, block previews and a page built with ForgeWP Builder | [src](chapter-15/src), [cms](chapter-15/cms), [wp.config.ts](chapter-15/wp.config.ts) |
+| [16. Build bigger blocks](chapter-16) | Photos the writer can choose, a row of cards that can grow, and a homepage made with one block | [src](chapter-16/src), [cms](chapter-16/cms), [wp.config.ts](chapter-16/wp.config.ts) |
 
 ## What you need
 
