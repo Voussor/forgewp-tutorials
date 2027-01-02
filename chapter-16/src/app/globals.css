@@ -1,0 +1,220 @@
+@import 'tailwindcss';
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+/* Light by default. The D key adds .dark to <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Font Family Mappings */
+  --font-sans: var(
+    --wp--preset--font-family--sans,
+    'Segoe UI',
+    system-ui,
+    sans-serif
+  );
+  --font-serif: var(--wp--preset--font-family--serif, Georgia, serif);
+  --font-heading: var(--wp--preset--font-family--heading, var(--font-sans));
+
+  /* Color Palette Mappings */
+  --color-brand: var(--wp--preset--color--brand, oklch(0.61 0.22 42.5));
+  --color-brand-foreground: #ffffff;
+  --color-secondary: var(--wp--preset--color--secondary, #4f46e5);
+  --color-accent: var(--wp--preset--color--accent, #f59e0b);
+  --color-bg-light: var(--wp--preset--color--background, #fafafa);
+  --color-text-slate: var(--wp--preset--color--foreground, #0f172a);
+
+  /* ForgeWP's own brand orange (logo dot), used by the starter welcome page.
+     Separate from --color-brand/--color-primary, which belong to your theme. */
+  --color-forgewp: #f97316;
+
+  /* Shadcn Core Theme Compatibility (Tailwind v4) */
+  --color-background: var(--wp--preset--color--background, #fafafa);
+  --color-foreground: var(--wp--preset--color--foreground, #0f172a);
+  --color-primary: oklch(0.61 0.22 42.5);
+  --color-primary-foreground: #ffffff;
+  --color-card: var(--wp--preset--color--background, #fafafa);
+  --color-card-foreground: var(--wp--preset--color--foreground, #0f172a);
+  --color-border: #e4e4e7;
+  --color-input: #e4e4e7;
+  --color-ring: oklch(0.61 0.22 42.5);
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #71717a;
+}
+
+/* The colours every component uses. */
+:root {
+  --color-background: #ffffff;
+  --color-foreground: #0f0f0f;
+  --color-card-foreground: var(--color-foreground);
+  --color-primary: var(--color-foreground);
+  --color-primary-foreground: var(--color-background);
+  --color-muted: #ededeb;
+  --color-muted-foreground: #666666;
+  --color-accent: var(--color-muted);
+  --color-accent-foreground: var(--color-foreground);
+  --color-border: #dcdcda;
+  --color-ring: var(--color-brand);
+}
+
+.dark {
+  --color-background: #0f0f0f;
+  --color-foreground: #ffffff;
+  --color-muted: #232323;
+  --color-muted-foreground: #a3a3a3;
+  --color-border: #333333;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    @apply antialiased;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-bg-light font-sans text-text-slate;
+  }
+  body:not(.editor-styles-wrapper):not(#tinymce):not(.mce-content-body) {
+    min-height: 100vh;
+  }
+}
+
+/* Prevent Gutenberg editor iframe height feedback loop caused by min-h-screen on body */
+.editor-styles-wrapper {
+  min-height: auto !important;
+}
+
+/* Signed in to WordPress: keep the header below the admin bar. */
+body.admin-bar header.fixed.top-0,
+body.admin-bar header.sticky.top-0 {
+  top: 32px;
+}
+
+@media screen and (max-width: 782px) {
+  body.admin-bar header.fixed.top-0,
+  body.admin-bar header.sticky.top-0 {
+    top: 46px;
+  }
+}
+
+/* On phones the admin bar scrolls away with the page. */
+@media screen and (max-width: 600px) {
+  body.admin-bar header.sticky.top-0 {
+    top: 0;
+  }
+}
+
+/* ── Starter home: contour wave (src/app/page.tsx) ───────────────────────────
+   Fades in from the top and from the text side, so it never touches the top edge.
+   Each line sways slightly out of phase with its neighbours (a slow fabric ripple)
+   while its dashes drift along the line. Pure CSS; disabled for reduced motion. */
+.forgewp-wave {
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 22%),
+    linear-gradient(to right, transparent 0%, #000 40%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+
+.forgewp-wave path:not([data-solid]) {
+  stroke: #e7e5e4;
+}
+
+.light .forgewp-wave path:not([data-solid]) {
+  stroke: #18181b;
+}
+
+.forgewp-wave path {
+  animation:
+    forgewp-wave-sway 9s ease-in-out calc(var(--wave-i) * -0.6s) infinite,
+    forgewp-wave-flow var(--wave-flow) linear infinite;
+  will-change: transform;
+}
+
+.forgewp-wave path[data-solid] {
+  animation: forgewp-wave-sway 9s ease-in-out calc(var(--wave-i) * -0.6s)
+    infinite;
+}
+
+@keyframes forgewp-wave-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-16px, 6px, 0);
+  }
+}
+
+@keyframes forgewp-wave-flow {
+  to {
+    stroke-dashoffset: calc(var(--wave-period) * -1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forgewp-wave path {
+    animation: none;
+  }
+}
+
+/* A row of photos bent like the inside of a cylinder. */
+.photo-strip {
+  --photo: calc(max(15vw, 8.5rem) * 7 / var(--count));
+  --radius-3d: calc(max(15vw, 8.5rem) * 3.97);
+  display: grid;
+  height: calc(var(--photo) * 1.75);
+  place-items: center;
+  overflow: hidden;
+  perspective: calc(var(--radius-3d) * 1.7);
+}
+
+.photo-strip-ring {
+  display: grid;
+  place-items: center;
+  transform: translateZ(var(--radius-3d));
+  transform-style: preserve-3d;
+}
+
+.photo-strip-ring > * {
+  grid-area: 1 / 1;
+  width: var(--photo);
+  aspect-ratio: 3 / 4;
+  transform: rotateY(calc(var(--place) * -105deg / var(--count)))
+    translateZ(calc(var(--radius-3d) * -1));
+}
+
+/* The full-page phone menu. The browser opens and closes it. */
+.phone-menu {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+
+.phone-menu:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .phone-menu:popover-open {
+    opacity: 0;
+  }
+}
+
+/* The page behind the menu doesn't scroll. */
+html:has(.phone-menu:popover-open) {
+  overflow: hidden;
+}
